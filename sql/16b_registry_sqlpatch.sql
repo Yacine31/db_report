@@ -11,6 +11,7 @@ select /* db-html-report */
     action,
     status,
     action_time,
+    patch_type,
     description
 from dba_registry_sqlpatch
 order by action_time;
