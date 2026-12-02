@@ -20,17 +20,17 @@
         {
           keywords: ["percent_used", "% used", "utilisation"],
           thresholds: [
-            { min: 90, color: "#fecaca", text: "#991b1b" },    // rouge
-            { min: 80, color: "#fef08a", text: "#92400e" },    // jaune
-            { min: 0,  color: "#d4edda", text: "#065f46" }     // vert
+            { min: 90, color: "rgba(229,87,74,.20)", text: "#ff6b5e" },    // rouge
+            { min: 80, color: "rgba(251,191,36,.14)", text: "#fbbf24" },    // jaune
+            { min: 0,  color: "rgba(74,222,128,.14)", text: "#4ade80" }     // vert
           ]
         },
         {
           keywords: ["status"], // 👈 règle pour la colonne STATUS
           matchText: "FAILED",  // mot-clé à détecter
           style: {              // style à appliquer si trouvé
-            color: "#fff",
-            backgroundColor: "#dc2626", // rouge foncé
+            color: "#ff6b5e",
+            backgroundColor: "rgba(229,87,74,.20)", // rouge foncé
             fontWeight: "bold"
           }
         },
@@ -38,7 +38,7 @@
           keywords: ["status"], // 👈 règle pour la colonne STATUS
           matchText: "COMPLETED",  // mot-clé à détecter
           style: {              // style à appliquer si trouvé
-            backgroundColor: "#d4edda", // vert
+            backgroundColor: "rgba(74,222,128,.14)", color: "#4ade80", // vert
             fontWeight: "bold"
           }
         },
@@ -47,8 +47,8 @@
           matchText: "CRITICAL",
           exact: true,
           style: {
-            color: "#fff",
-            backgroundColor: "#dc2626", // rouge foncé
+            color: "#ff6b5e",
+            backgroundColor: "rgba(229,87,74,.20)", // rouge foncé
             fontWeight: "bold"
           }
         },
@@ -57,7 +57,7 @@
           matchText: "WARNING",
           exact: true,
           style: {
-            backgroundColor: "#fef08a", // jaune
+            backgroundColor: "rgba(251,191,36,.14)", color: "#fbbf24", // jaune
             fontWeight: "bold"
           }
         },
@@ -66,7 +66,7 @@
           matchText: "OK",
           exact: true,
           style: {
-            backgroundColor: "#d4edda", // vert
+            backgroundColor: "rgba(74,222,128,.14)", color: "#4ade80", // vert
             fontWeight: "bold"
           }
         },
@@ -74,7 +74,7 @@
           keywords: ["account_status"], // 👈 règle pour la colonne STATUS
           matchText: "OPEN",  // mot-clé à détecter
           style: {              // style à appliquer si trouvé
-            backgroundColor: "#d4edda", // vert
+            backgroundColor: "rgba(74,222,128,.14)", color: "#4ade80", // vert
             fontWeight: "bold"
           }
         },
@@ -82,7 +82,7 @@
           keywords: ["open_mode"], // 👈 règle pour la colonne STATUS
           matchText: "READ WRITE",  // mot-clé à détecter
           style: {              // style à appliquer si trouvé
-            backgroundColor: "#d4edda", // vert
+            backgroundColor: "rgba(74,222,128,.14)", color: "#4ade80", // vert
             fontWeight: "bold"
           }
         },
@@ -90,7 +90,7 @@
           keywords: ["autoextensible"], // 👈 règle pour la colonne STATUS
           matchText: "NO",  // mot-clé à détecter
           style: {              // style à appliquer si trouvé
-            backgroundColor: "#fef08a", // jaune
+            backgroundColor: "rgba(251,191,36,.14)", color: "#fbbf24", // jaune
             fontWeight: "bold"
           }
         }
@@ -130,6 +130,7 @@
                   const cellText = rawText.toUpperCase();
                   const wanted = rule.matchText.toUpperCase();
                   if (rule.exact ? cellText === wanted : cellText.includes(wanted)) {
+                    cell.style.color = '#4ade80'; // couleur de texte par defaut (surchargee par la regle)
                     Object.entries(rule.style).forEach(([prop, val]) => {
                       cell.style[prop] = val;
                     });
